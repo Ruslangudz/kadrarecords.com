@@ -1,0 +1,16 @@
+{
+  "name": "KADRA Records Nha Trang",
+  "short_name": "KADRA Records",
+  "description": "Студия звукозаписи и продюсирования полного цикла в Нячанге, Вьетнам",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f4",
+  "theme_color": "#f6f6f4",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

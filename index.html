@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KADRA Records Nha Trang — Студия звукозаписи и продюсирования в Нячанге (Вьетнам) | Топ звук</title>
+  <meta name="description" content="KADRA Records Nha Trang — профессиональная студия звукозаписи и музыкальный продакшн в Нячанге, Вьетнам. Более 10 лет опыта, продюсирование певцов и артистов полного цикла, запись вокала, сведение, мастеринг и топ звук в Нячанге." />
+  <meta name="keywords" content="студия звукозаписи Нячанг, звукозапись в Нячанге, запись вокала Нячанг, сведение и мастеринг Нячанг, продюсирование артистов Нячанг, продюсирование певцов Нячанг, музыкальный продакшн Нячанг, KADRA Records Nha Trang, recording studio Nha Trang Vietnam" />
+  <meta name="robots" content="index, follow" />
+  <meta name="geo.region" content="VN-34" />
+  <meta name="geo.placename" content="Nha Trang" />
+  <meta name="theme-color" content="#f6f6f4" />
+
+  <link rel="canonical" href="https://kadrarecords.com/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Open Graph для соцсетей и мессенджеров -->
+  <meta property="og:title" content="KADRA Records Nha Trang — Студия звукозаписи и продюсирования в Нячанге" />
+  <meta property="og:description" content="Студия звукозаписи в Нячанге, Вьетнам. Продюсируем артистов и певцов полного цикла, 10+ лет опыта, топ звук. Запись через Instagram @kadrarecords." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kadrarecords.com/" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Структурированные данные Schema.org для SEO по Нячангу -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "KADRA Records Nha Trang",
+    "alternateName": "Студия звукозаписи и продюсирования KADRA Records Нячанг",
+    "url": "https://kadrarecords.com",
+    "description": "Профессиональная студия звукозаписи в Нячанге (Вьетнам). Продюсирование певцов и артистов полного цикла от идеи до дистрибуции, запись вокала, сведение, мастеринг и аранжировки. Более 10 лет опыта и топ звук в Нячанге.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nha Trang",
+      "addressRegion": "Khanh Hoa",
+      "addressCountry": "VN"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Nha Trang"
+    },
+    "knowsAbout": [
+      "Студия звукозаписи в Нячанге",
+      "Запись вокала Нячанг",
+      "Продюсирование артистов и вокалистов",
+      "Сведение и мастеринг в Нячанге"
+    ],
+    "sameAs": [
+      "https://www.instagram.com/kadrarecords/"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-light: #f6f6f4;
+      --ink-black: #000000;
+      --ink-muted: #4a4a4a;
+      --border-subtle: rgba(0, 0, 0, 0.12);
+      --border-strong: rgba(0, 0, 0, 0.22);
+      --glass-bg: rgba(246, 246, 244, 0.86);
+      --card-surface: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--ink-black);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Фоновая подложка со студией */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #e9e9e6;
+    }
+
+    .bg-image {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08) brightness(1.06);
+      opacity: 0.24;
+      transition: opacity 0.6s ease, transform 12s ease;
+      transform: scale(1.02);
+    }
+
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(246, 246, 244, 0.42) 0%, rgba(246, 246, 244, 0.95) 85%);
+    }
+
+    /* Основной контейнер */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 20px 34px;
+      text-align: center;
+    }
+
+    /* Верхняя гео-метка */
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #000000;
+    }
+
+    /* Центральный экран */
+    .hero {
+      width: 100%;
+      max-width: 840px;
+      margin: auto;
+      padding: 36px 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-box {
+      width: 100%;
+      max-width: 440px;
+      margin-bottom: 24px;
+    }
+
+    .logo-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(21px, 3.2vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--ink-black);
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 30px;
+    }
+
+    /* Единственная целевая кнопка — выход на Instagram */
+    .cta-insta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 17px 36px;
+      background: #000000;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .cta-insta:hover {
+      transform: translateY(-2px);
+      background: #1a1a1a;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.25);
+    }
+
+    .cta-insta svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Архитектурный стеклянно-монохромный блок «О нас» */
+    .about-shell {
+      width: 100%;
+      max-width: 840px;
+      margin-top: 42px;
+      padding: 28px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      text-align: left;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.045);
+    }
+
+    .about-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .about-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #000000;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .badge-dark {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    /* Трёхколоночная сетка преимуществ */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pillar-card {
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: var(--card-surface);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .pillar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .pillar-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 13px;
+      line-height: 1.58;
+      color: #262626;
+    }
+
+    .pillar-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.14);
+      font-size: 11px;
+      font-weight: 600;
+      color: #000000;
+      letter-spacing: 0.02em;
+    }
+
+    /* Нижний SEO-блок по Нячангу */
+    .about-summary {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1a1a1a;
+    }
+
+    .about-summary strong {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* Продолжение сайта: блок «Опыт продюсирования» */
+    .production-shell {
+      width: 100%;
+      max-width: 840px;
+      margin-top: 22px;
+      padding: 28px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      text-align: left;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.045);
+    }
+
+    .section-intro {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #262626;
+      margin-bottom: 20px;
+    }
+
+    .section-intro strong {
+      color: #000000;
+      font-weight: 700;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      padding: 14px 14px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+    }
+
+    .metric-value {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stage-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card-surface);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .stage-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: #000000;
+      margin-bottom: 7px;
+    }
+
+    .stage-card p {
+      font-size: 13px;
+      line-height: 1.56;
+      color: #262626;
+    }
+
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .fit-box {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 13px;
+      line-height: 1.58;
+      color: #1a1a1a;
+    }
+
+    .fit-box strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 5px;
+    }
+
+    .production-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .production-cta-note {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 460px;
+    }
+
+    .cta-insta-compact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      background: #000000;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .cta-insta-compact:hover {
+      transform: translateY(-2px);
+      background: #1a1a1a;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Нижняя панель с миниатюрами фона и ссылкой на инсту */
+    .bottom-bar {
+      width: 100%;
+      max-width: 840px;
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .thumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .thumb-btn {
+      width: 46px;
+      height: 30px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      background: #000;
+      opacity: 0.55;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      display: block;
+    }
+
+    .thumb-btn.active,
+    .thumb-btn:hover {
+      opacity: 1;
+      border-color: #000000;
+      transform: translateY(-1px);
+    }
+
+    .footer-insta {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .footer-insta:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 760px) {
+      .pillars-grid,
+      .stages-grid,
+      .fit-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-shell,
+      .production-shell {
+        padding: 20px 18px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .bottom-bar {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновые фото студии звукозаписи -->
+  <div class="bg-stage" aria-hidden="true">
+    <img
+      id="bgPhoto"
+      class="bg-image"
+      src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1800&q=80"
+      onerror="this.src='https://placehold.co/1800x1000/e5e5e5/111111?text=KADRA+RECORDS+NHA+TRANG'"
+      alt="Студия звукозаписи KADRA Records в Нячанге"
+    />
+    <div class="bg-vignette"></div>
+  </div>
+
+  <main class="page-wrap">
+    <!-- Локация -->
+    <div class="top-pill">
+      <span class="dot"></span>
+      <span>Nha Trang • Нячанг, Вьетнам</span>
+    </div>
+
+    <!-- Главный экран -->
+    <section class="hero">
+      <!-- Сплошной насыщенный чёрный (#000000) векторный логотип KADRA RECORDS -->
+      <div class="logo-box">
+        <svg viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="KADRA Records Nha Trang логотип">
+          <defs>
+            <!-- Маска для прозрачных акустических прорезей в сплошном чёрном микрофоне -->
+            <mask id="micCutout">
+              <rect x="0" y="0" width="600" height="320" fill="#ffffff" />
+              <!-- Прорези слева -->
+              <rect x="270" y="47" width="22" height="5.5" rx="2" fill="#000000" />
+              <rect x="270" y="61" width="22" height="5.5" rx="2" fill="#000000" />
+              <rect x="270" y="75" width="22" height="5.5" rx="2" fill="#000000" />
+              <rect x="270" y="89" width="22" height="5.5" rx="2" fill="#000000" />
+              <!-- Прорези справа -->
+              <rect x="308" y="47" width="22" height="5.5" rx="2" fill="#000000" />
+              <rect x="308" y="61" width="22" height="5.5" rx="2" fill="#000000" />
+              <rect x="308" y="75" width="22" height="5.5" rx="2" fill="#000000" />
+              <rect x="308" y="89" width="22" height="5.5" rx="2" fill="#000000" />
+            </mask>
+          </defs>
+
+          <!-- Микрофон: сплошной чёрный силуэт (#000000) -->
+          <g>
+            <!-- Капсюль с прорезями -->
+            <rect x="272" y="22" width="56" height="94" rx="28" fill="#000000" mask="url(#micCutout)" />
+            <!-- Внешняя дуга держателя -->
+            <path d="M253 77 V91 C253 117 274 138 300 138 C326 138 347 117 347 91 V77" stroke="#000000" stroke-width="8.5" stroke-linecap="round" fill="none" />
+            <!-- Стойка и основание -->
+            <rect x="295.5" y="138" width="9" height="18" fill="#000000" />
+            <rect x="279" y="154" width="42" height="9" rx="2" fill="#000000" />
+          </g>
+
+          <!-- Сплошная чёрная геометрическая надпись KADRA (#000000) -->
+          <g fill="#000000">
+            <!-- K -->
+            <path d="M60 182 H75 V210 L108 182 H127 L91 213 L129 248 H109 L75 216 V248 H60 Z" />
+            <!-- A -->
+            <path d="M174 182 H190 L226 248 H209 L182 197 L155 248 H138 Z" />
+            <!-- D -->
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M244 182 H286 C309 182 324 196 324 215 C324 234 309 248 286 248 H244 Z M259 195 V235 H285 C300 235 309 227 309 215 C309 203 300 195 285 195 Z" />
+            <!-- R -->
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M344 182 H390 C407 182 418 191 418 205 C418 216 410 224 397 226 L420 248 H401 L381 227 H359 V248 H344 Z M359 195 V215 H389 C398 215 403 211 403 205 C403 199 398 195 389 195 Z" />
+            <!-- A -->
+            <path d="M482 182 H498 L534 248 H517 L490 197 L463 248 H446 Z" />
+          </g>
+
+          <!-- Нижний блок: сплошные ровные симметричные полоски + RECORDS (#000000) -->
+          <g fill="#000000">
+            <rect x="60" y="280" width="134" height="7" rx="1" />
+            <rect x="406" y="280" width="134" height="7" rx="1" />
+            <text
+              x="300"
+              y="292"
+              text-anchor="middle"
+              font-family="Inter, Arial, sans-serif"
+              font-size="23"
+              font-weight="800"
+              letter-spacing="7.5"
+              fill="#000000"
+            >RECORDS</text>
+          </g>
+        </svg>
+      </div>
+
+      <h1>Студия звукозаписи в Нячанге — KADRA Records Nha Trang</h1>
+      <p class="hero-sub">Продюсирование • Запись вокала • Сведение • Мастеринг в Нячанге</p>
+
+      <!-- Единственная целевая кнопка — выход на Instagram -->
+      <a
+        class="cta-insta"
+        href="https://www.instagram.com/kadrarecords/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Записаться в Instagram @kadrarecords</span>
+      </a>
+
+      <!-- Структурированный блок «О нас»: 3 карточки преимуществ + SEO-манифест по Нячангу -->
+      <article class="about-shell" aria-label="О студии звукозаписи KADRA Records в Нячанге">
+        <div class="about-header">
+          <span class="about-kicker">О студии • Продакшн в Нячанге</span>
+          <div class="about-badges">
+            <span class="badge badge-dark">Nha Trang / Нячанг</span>
+            <span class="badge">Продюсирование 360°</span>
+            <span class="badge">10+ лет опыта</span>
+            <span class="badge">Топ звук</span>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Карточка 1: Продюсирование полного цикла -->
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-meta">
+                <span>01 / Production</span>
+                <span>•</span>
+              </div>
+              <h2>Продюсирование артистов и вокалистов</h2>
+              <p>
+                Полный цикл создания музыки в Нячанге: от идеи, сонграйтинга и авторской аранжировки до записи вокала, сведения, мастеринга и дистрибуции релиза на все стриминговые площадки.
+              </p>
+            </div>
+            <div class="pillar-footer">От идеи до релиза на площадках</div>
+          </div>
+
+          <!-- Карточка 2: Многолетний опыт -->
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-meta">
+                <span>02 / Experience</span>
+                <span>•</span>
+              </div>
+              <h2>Более 10 лет опыта в индустрии</h2>
+              <p>
+                Давно работаем с певцами и артистами разного уровня — за плечами десятки выпущенных релизов, точная вокальная режиссура на сессиях и выстроенный коммерческий продакшн.
+              </p>
+            </div>
+            <div class="pillar-footer">Десятки релизов • Работа на результат</div>
+          </div>
+
+          <!-- Карточка 3: Топовый студийный звук -->
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-meta">
+                <span>03 / Sound</span>
+                <span>•</span>
+              </div>
+              <h2>Топовый студийный звук в Нячанге</h2>
+              <p>
+                Отборный студийный тракт, кристально чистая запись вокала, современное сведение и плотный мастеринг индустриального стандарта прямо в центре Nha Trang (Вьетнам).
+              </p>
+            </div>
+            <div class="pillar-footer">Запись • Сведение • Мастеринг</div>
+          </div>
+        </div>
+
+        <p class="about-summary">
+          <strong>KADRA Records Nha Trang</strong> — профессиональная <strong>студия звукозаписи в Нячанге (Nha Trang, Вьетнам)</strong>, где <strong>продюсируют певцов</strong> и артистов полного цикла, <strong>давно работают</strong> с релизами мирового уровня и делают по-настоящему <strong>топ звук</strong>. Нужна <strong>запись вокала в Нячанге</strong>, сведение, мастеринг или трек под ключ — пишите в директ Instagram <strong>@kadrarecords</strong>.
+        </p>
+      </article>
+
+      <!-- Продолжение сайта: Опыт продюсирования -->
+      <section class="production-shell" aria-label="Опыт продюсирования артистов и вокалистов в KADRA Records">
+        <div class="about-header">
+          <span class="about-kicker">Опыт продюсирования • 10+ лет практики</span>
+          <div class="about-badges">
+            <span class="badge badge-dark">Полный цикл</span>
+            <span class="badge">Вокальная режиссура</span>
+            <span class="badge">Саунд-дизайн</span>
+          </div>
+        </div>
+
+        <p class="section-intro">
+          За <strong>более чем 10 лет в музыкальной индустрии</strong> мы выстроили продюсерский подход, в котором техническая точность не спорит с характером артиста. Мы не просто «записываем голос поверх минуса» — мы помогаем найти узнаваемый стиль, собираем трек с нуля и доводим релиз до звучания, готового к стримингам и живым выступлениям.
+        </p>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-value">10+ лет</div>
+            <div class="metric-label">практики в студийном продакшене</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">360°</div>
+            <div class="metric-label">от демки и идеи до релиза</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">Вокал</div>
+            <div class="metric-label">постановка подачи и режиссура</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">Multi</div>
+            <div class="metric-label">Pop, Hip-Hop, R&amp;B, Indie, Acoustic</div>
+          </div>
+        </div>
+
+        <div class="stages-grid">
+          <div class="stage-card">
+            <div class="pillar-meta">
+              <span>01 / Концепция и сонграйтинг</span>
+              <span>•</span>
+            </div>
+            <h3>Поиск звучания и работа с материалом</h3>
+            <p>
+              Разбираем референсы, формулируем музыкальное позиционирование, дорабатываем структуру песни, мелодические хуки, гармонию и текст так, чтобы трек цеплял с первых секунд.
+            </p>
+          </div>
+
+          <div class="stage-card">
+            <div class="pillar-meta">
+              <span>02 / Аранжировка и саунд-дизайн</span>
+              <span>•</span>
+            </div>
+            <h3>Авторский продакшн под голос</h3>
+            <p>
+              Создаём аранжировку с нуля или пересобираем существующую демку: подбираем тембры, ритмику, живые или синтетические партии и оставляем в миксе место именно под ваш тембр.
+            </p>
+          </div>
+
+          <div class="stage-card">
+            <div class="pillar-meta">
+              <span>03 / Вокальное продюсирование</span>
+              <span>•</span>
+            </div>
+            <h3>Режиссура на записи у микрофона</h3>
+            <p>
+              Помогаем раскрепоститься в кабине, выставляем интонацию и динамику, записываем основные дубли, даблы, бэк-вокальные пачки и эдлибы для объёмной современной подачи.
+            </p>
+          </div>
+
+          <div class="stage-card">
+            <div class="pillar-meta">
+              <span>04 / Сведение, мастеринг и релиз</span>
+              <span>•</span>
+            </div>
+            <h3>Финальный звук и подготовка к выходу</h3>
+            <p>
+              Делаем сведение и мастеринг по стандартам Spotify, Apple Music и других платформ, а также отдаём инструменталы, минусовки без основного голоса и стемы для концертов.
+            </p>
+          </div>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-box">
+            <strong>Для начинающих вокалистов</strong>
+            Бережно проведём через первую студийную сессию, поможем раскрыть голос, убрать зажимы и выпустить уверенный дебютный сингл.
+          </div>
+          <div class="fit-box">
+            <strong>Для действующих артистов</strong>
+            Освежим продакшн, соберём сингл, EP или альбом в единой эстетике и доведём материал до конкурентного коммерческого уровня.
+          </div>
+        </div>
+
+        <div class="production-cta-row">
+          <p class="production-cta-note">
+            Есть демо, текст или только идея будущего трека? Напишите нам — обсудим задачу, формат работы и подберём удобное время сессии в Нячанге.
+          </p>
+          <a
+            class="cta-insta-compact"
+            href="https://www.instagram.com/kadrarecords/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Обсудить продюсирование → @kadrarecords
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- Нижняя панель -->
+    <footer class="bottom-bar">
+      <div class="thumbs" aria-label="Переключить фон студии">
+        <button
+          class="thumb-btn active"
+          type="button"
+          data-src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1800&q=80"
+          title="Студийный пульт и мониторы"
+        >
+          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=200&q=60" onerror="this.src='https://placehold.co/200x120/d4d4d4/111111?text=01'" alt="Фон студии 1" />
+        </button>
+        <button
+          class="thumb-btn"
+          type="button"
+          data-src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=1800&q=80"
+          title="Конденсаторный микрофон в вокальной кабине"
+        >
+          <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=200&q=60" onerror="this.src='https://placehold.co/200x120/d4d4d4/111111?text=02'" alt="Фон студии 2" />
+        </button>
+        <button
+          class="thumb-btn"
+          type="button"
+          data-src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?auto=format&fit=crop&w=1800&q=80"
+          title="Звукорежиссёрское рабочее место"
+        >
+          <img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?auto=format&fit=crop&w=200&q=60" onerror="this.src='https://placehold.co/200x120/d4d4d4/111111?text=03'" alt="Фон студии 3" />
+        </button>
+      </div>
+
+      <a
+        class="footer-insta"
+        href="https://www.instagram.com/kadrarecords/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @kadrarecords • Nha Trang
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    const bgPhoto = document.getElementById('bgPhoto');
+    const thumbBtns = document.querySelectorAll('.thumb-btn');
+
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSrc = btn.getAttribute('data-src');
+        if (bgPhoto.src === nextSrc) return;
+
+        thumbBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        bgPhoto.style.opacity = '0.05';
+        setTimeout(() => {
+          bgPhoto.src = nextSrc;
+          bgPhoto.onload = () => {
+            bgPhoto.style.opacity = '0.24';
+          };
+        }, 220);
+      });
+    });
+  </script>
+</body>
+</html>
